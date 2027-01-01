@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#ffffff"/>
+  <!-- Invented blocks: no real streets or coastline. -->
+  <g fill="none" stroke="#14214f" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M-10 36H160V142H-10ZM214 24H362V80H214ZM214 104H362V142H214ZM420 30L536 22V140H420ZM592 26H708V132H592ZM736 38H810V132H736Z"/>
+    <path d="M-10 196H68V304H-10ZM94 196H162V304H94ZM218 198H360V304H218ZM420 200H530V244H420ZM420 268H530V300H420ZM592 210L720 204V302H592ZM748 204H810V302H748Z"/>
+    <path d="M-10 362H158V438H-10ZM218 360H292V438H218ZM316 360H360V438H316ZM422 358L532 364L524 440H422ZM590 362H720V440H590Z"/>
+    <path d="M30 508H170V610H30ZM212 506H356V610H212ZM420 508H520V610H420ZM552 508H680V610H552Z"/>
+  </g>
+  <path d="M812 176C730 196 752 268 692 318S646 404 658 470S604 570 590 612H812Z" fill="#e4ebfa" stroke="#ffffff" stroke-width="28"/>
+  <!-- Clear ground around the café, so the thin block lines do not run into the ring. -->
+  <circle cx="570" cy="170" r="62" fill="#ffffff"/>
+  <!-- Tram track -->
+  <path d="M-10 465H648M-10 481H646" fill="none" stroke="#14214f" stroke-width="2.5"/>
+  <!-- Walk from the stop to the café -->
+  <path d="M128 473H390V170H556" fill="none" stroke="#1e3fbf" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tram stop -->
+  <rect x="82" y="433" width="80" height="80" rx="18" fill="#14214f"/>
+  <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="104" y="454" width="36" height="34" rx="8"/>
+    <path d="M104 471H140M113 444H131M122 445V454M113 488L108 498M131 488L136 498"/>
+  </g>
+  <!-- The café: the same ring as the mug and the favicon -->
+  <circle cx="570" cy="170" r="42" fill="#ffffff" stroke="#1e3fbf" stroke-width="18"/>
+</svg>
