@@ -2,7 +2,7 @@
 <html lang="nb">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Blåkant – kaffe og boller i Oslo</title>
   <meta name="description" content="Blåkant er en konseptkafé i Oslo: nykvernet kaffe og boller fra egen ovn.">
   <link rel="alternate" hreflang="nb" href="https://lymarartem.github.io/konsept-kafe/index.html">
@@ -36,10 +36,63 @@
         <a class="button" href="meny.html">Se menyen</a>
       </div>
     </div>
+    <section class="day" aria-labelledby="day-title">
+      <h2 id="day-title">Sånn går en dag</h2>
+      <article class="part part-tidlig">
+        <div class="shot">
+          <img src="img/photos/tidlig.jpg"
+               srcset="img/photos/tidlig-small.jpg 427w, img/photos/tidlig.jpg 855w"
+               sizes="(min-width: 75rem) 24rem, (min-width: 48rem) 42vw, 100vw"
+               width="855" height="1280" loading="lazy"
+               alt="En liten hvit kaffekopp med skje på en hvitkalket murkant, ved et glass brunt sukker og grå puter foran et lyst vindu.">
+        </div>
+        <div class="story">
+          <h3>Tidlig</h3>
+          <p>Lyset er fortsatt kaldt og hvitt. Kverna er det første du hører, og det lukter nymalt kaffe. Folk tar koppen med bort til vinduet og sier ikke så mye.</p>
+        </div>
+      </article>
+      <article class="part part-formiddag">
+        <div class="shot frame">
+          <img src="img/photos/formiddag.jpg"
+               srcset="img/photos/formiddag-small.jpg 427w, img/photos/formiddag.jpg 853w"
+               sizes="(min-width: 75rem) 37rem, (min-width: 48rem) 50vw, 100vw"
+               width="853" height="1280" loading="lazy"
+               alt="Nystekte kanelknuter med perlesukker på en rund rist, sett ovenfra.">
+        </div>
+        <div class="story">
+          <h3>Formiddag</h3>
+          <p>Nå kommer bollene ut av ovnen, og hele rommet lukter kanel og smør. Perlesukkeret knaser, og midten er ennå myk. Noen som bare skulle innom, setter seg ned.</p>
+        </div>
+      </article>
+      <article class="part part-ettermiddag">
+        <div class="shot">
+          <img src="img/photos/ettermiddag.jpg"
+               srcset="img/photos/ettermiddag-small.jpg 427w, img/photos/ettermiddag.jpg 853w"
+               sizes="(min-width: 75rem) 31rem, (min-width: 48rem) 42vw, 100vw"
+               width="853" height="1280" loading="lazy"
+               alt="Et stykke ostekake med mørk topp, gylne bær og krem på en hvit tallerken, med kaffekopper rundt.">
+        </div>
+        <div class="story">
+          <h3>Ettermiddag</h3>
+          <p>Praten går saktere, og gaflene klirrer mot tallerkenene. Det dufter kaffe og litt brent sukker fra kaka. En fin time å ta med seg en venn.</p>
+        </div>
+      </article>
+    </section>
+    <section class="drop" aria-labelledby="drop-title">
+      <h2 id="drop-title">Stikk innom</h2>
+      <p>[ADRESSE]</p>
+      <p>[ÅPNINGSTIDER]</p>
+      <a class="button" href="besok.html">Finn veien</a>
+    </section>
   </main>
   <footer class="footer">
     <p>Konsept — fiktivt merke, laget av Artem Lymar</p>
-    <p>Foto: <a href="https://pixabay.com/photos/coffee-cup-drink-cappuccino-2440074/">Engin Akyurt</a> / <a href="https://pixabay.com">Pixabay</a></p>
+    <p>Foto: <a href="https://pixabay.com/photos/coffee-cup-drink-cappuccino-2440074/">Engin Akyurt</a> / <a href="https://pixabay.com">Pixabay</a> · Foto: <a href="https://pixabay.com/photos/coffee-sugar-morning-interior-791958/">olkbp</a>, <a href="https://pixabay.com/photos/kanelbullar-sweden-pastry-brioche-2523876/">gate74</a>, <a href="https://pixabay.com/photos/cake-food-dessert-cheesecake-sweet-5619073/">tianya1223</a> / <a href="https://pixabay.com">Pixabay</a></p>
   </footer>
+  <nav class="dock" aria-label="Snarveier">
+    <a class="dock-menu" href="meny.html">Se menyen</a>
+    <a href="besok.html">Finn veien</a>
+  </nav>
+  <script src="js/dock.js"></script>
 </body>
 </html>
