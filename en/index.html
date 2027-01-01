@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Blåkant – coffee and buns in Oslo</title>
   <meta name="description" content="Blåkant is a concept café in Oslo: freshly ground coffee and buns from our own oven.">
   <link rel="alternate" hreflang="nb" href="https://lymarartem.github.io/konsept-kafe/index.html">
@@ -31,15 +31,68 @@
              alt="A hand in a green knitted sleeve holds a pale blue cup with latte art, in front of an open book on a wooden table.">
       </div>
       <div class="sign">
-        <h1 class="title">Coffee with a blue rim.</h1>
+        <h1 class="title">Blue rim, good coffee.</h1>
         <p class="lead">Freshly ground coffee and buns from our own oven.</p>
         <a class="button" href="menu.html">See the menu</a>
       </div>
     </div>
+    <section class="day" aria-labelledby="day-title">
+      <h2 id="day-title">How a day goes</h2>
+      <article class="part part-tidlig">
+        <div class="shot">
+          <img src="../img/photos/tidlig.jpg"
+               srcset="../img/photos/tidlig-small.jpg 427w, ../img/photos/tidlig.jpg 855w"
+               sizes="(min-width: 75rem) 24rem, (min-width: 48rem) 42vw, 100vw"
+               width="855" height="1280" loading="lazy"
+               alt="A small white coffee cup and spoon on a whitewashed ledge, beside a jar of brown sugar and grey cushions under a bright window.">
+        </div>
+        <div class="story">
+          <h3>Early</h3>
+          <p>The light is still cold and white. The grinder is the first thing you hear, and the room smells of fresh coffee. People take their cup to the window and don’t say much.</p>
+        </div>
+      </article>
+      <article class="part part-formiddag">
+        <div class="shot frame">
+          <img src="../img/photos/formiddag.jpg"
+               srcset="../img/photos/formiddag-small.jpg 427w, ../img/photos/formiddag.jpg 853w"
+               sizes="(min-width: 75rem) 37rem, (min-width: 48rem) 50vw, 100vw"
+               width="853" height="1280" loading="lazy"
+               alt="Freshly baked cinnamon knots with pearl sugar on a round wire rack, seen from above.">
+        </div>
+        <div class="story">
+          <h3>Late morning</h3>
+          <p>The buns come out of the oven, and everything smells of cinnamon and butter. Pearl sugar crunches, and the middle is still soft. Someone who only meant to pop in sits down.</p>
+        </div>
+      </article>
+      <article class="part part-ettermiddag">
+        <div class="shot">
+          <img src="../img/photos/ettermiddag.jpg"
+               srcset="../img/photos/ettermiddag-small.jpg 427w, ../img/photos/ettermiddag.jpg 853w"
+               sizes="(min-width: 75rem) 31rem, (min-width: 48rem) 42vw, 100vw"
+               width="853" height="1280" loading="lazy"
+               alt="A slice of cheesecake with a dark top, golden berries and cream on a white plate, with coffee cups around it.">
+        </div>
+        <div class="story">
+          <h3>Afternoon</h3>
+          <p>Talk slows down and forks clink against plates. There is coffee in the air, and a little burnt sugar from the cake. A good hour to bring a friend.</p>
+        </div>
+      </article>
+    </section>
+    <section class="drop" aria-labelledby="drop-title">
+      <h2 id="drop-title">Drop by</h2>
+      <p>[ADRESSE]</p>
+      <p>[ÅPNINGSTIDER]</p>
+      <a class="button" href="visit.html">Find us</a>
+    </section>
   </main>
   <footer class="footer">
     <p>Concept — fictional brand, made by Artem Lymar</p>
-    <p>Foto: <a href="https://pixabay.com/photos/coffee-cup-drink-cappuccino-2440074/">Engin Akyurt</a> / <a href="https://pixabay.com">Pixabay</a></p>
+    <p>Foto: <a href="https://pixabay.com/photos/coffee-cup-drink-cappuccino-2440074/">Engin Akyurt</a> / <a href="https://pixabay.com">Pixabay</a> · Foto: <a href="https://pixabay.com/photos/coffee-sugar-morning-interior-791958/">olkbp</a>, <a href="https://pixabay.com/photos/kanelbullar-sweden-pastry-brioche-2523876/">gate74</a>, <a href="https://pixabay.com/photos/cake-food-dessert-cheesecake-sweet-5619073/">tianya1223</a> / <a href="https://pixabay.com">Pixabay</a></p>
   </footer>
+  <nav class="dock" aria-label="Shortcuts">
+    <a class="dock-menu" href="menu.html">See the menu</a>
+    <a href="visit.html">Find us</a>
+  </nav>
+  <script src="../js/dock.js"></script>
 </body>
 </html>

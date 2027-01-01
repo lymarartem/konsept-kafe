@@ -21,6 +21,8 @@
   --size-body: 1.0625rem;
   --size-small: 0.875rem;
   --size-brand: 1.75rem;
+  --size-part: 1.75rem;
+  --size-section: clamp(2.5rem, 6vw, 3.5rem);
   --size-title: clamp(2.75rem, 9.4vw, 4.5rem);
   --measure: 34rem;
 
@@ -36,6 +38,7 @@
   --gutter: var(--space-4);
   --column: 76rem;
   --target: 2.75rem;
+  --target-dock: 3rem;
 
   --rim-field: 8px;
   --rim-width: 5px;
@@ -61,7 +64,7 @@ body {
   font: 400 var(--size-body) / 1.5 var(--font-body);
 }
 
-h1, p { margin: 0; }
+h1, h2, h3, p { margin: 0; }
 img { display: block; max-width: 100%; }
 a { color: var(--accent); text-underline-offset: 0.2em; }
 a:hover { color: var(--accent-deep); }
@@ -192,11 +195,11 @@ main { flex: 1; }
 .frame img {
   width: 100%;
   height: auto;
-  aspect-ratio: 1;
   object-fit: cover;
-  object-position: 57% 50%;
   border-radius: calc(var(--rim-radius) - var(--rim-width) - var(--rim-field));
 }
+
+.hero .frame img { aspect-ratio: 1; object-position: 57% 50%; }
 
 /* On narrow screens the cup nearly reaches the bottom edge, so the sign only just overlaps it. */
 .sign {
@@ -227,31 +230,77 @@ main { flex: 1; }
 .button:hover { background: var(--accent-deep); color: var(--surface); }
 
 @media (min-width: 48rem) {
-  .frame img { aspect-ratio: 5 / 4; object-position: 60% 50%; }
+  .hero .frame img { aspect-ratio: 5 / 4; object-position: 60% 50%; }
   .sign { width: 60%; margin-top: calc(-1 * var(--space-7)); padding: var(--space-6); }
+  /* "good coffee." is wider than either Norwegian line, so the English title is sized to fit two lines. */
+  .sign .title:lang(en) { font-size: min(var(--size-title), calc(11vw - 1.25rem)); }
 }
 
 /*
  * Wide screens: the sign stands at the lower left. It takes 38% of the column, enough for
- * "Kaffe med" on one line, and steps 1.5rem out to the left so it covers less of the cup.
+ * "Kaffe med" on one line. Its left edge stays on the column line, with the brand and headings.
  */
 @media (min-width: 64rem) {
   :root { --size-title: clamp(4.5rem, 9.375vw - 1.5rem, 6rem); }
 
   .hero { position: relative; padding-bottom: var(--space-9); }
 
-  .frame { height: clamp(33rem, min(70vh, 62vw), 50rem); }
-  .frame img { height: 100%; aspect-ratio: auto; object-position: 50% 87%; }
+  .sign .title:lang(en) { font-size: clamp(3.5rem, 7vw - 0.75rem, 4.875rem); }
+
+  .hero .frame { height: clamp(33rem, min(70vh, 62vw), 50rem); }
+  .hero .frame img { height: 100%; aspect-ratio: auto; object-position: 50% 87%; }
 
   .sign {
     position: absolute;
-    left: calc(-1 * var(--space-6));
+    left: 0;
     bottom: 0;
     width: 38%;
     margin: 0;
     padding: var(--space-5) var(--space-4);
   }
 }
+
+/* A day in the café: one column on phones, a staircase from tablet up. */
+.day, .drop { padding-top: var(--space-9); }
+.day { display: flex; flex-direction: column; gap: var(--space-9); }
+.day h2 { margin-bottom: calc(-1 * var(--space-8)); } /* the heading stays with the first part */
+h2 { font: 700 var(--size-section) / 1 var(--font-heading); letter-spacing: -0.02em; }
+h3 { font: 700 var(--size-part) / 1.1 var(--font-heading); letter-spacing: -0.02em; }
+
+.part { display: grid; gap: var(--space-5); }
+.shot img { width: 100%; height: auto; object-fit: cover; }
+.shot:not(.frame) img { border-radius: var(--rim-radius); }
+.part-tidlig img { aspect-ratio: 3 / 4; object-position: 50% 60%; }
+.part-formiddag img { aspect-ratio: 4 / 5; object-position: 50% 55%; }
+.part-ettermiddag img { aspect-ratio: 4 / 5; object-position: 50% 65%; }
+.story { display: flex; flex-direction: column; gap: var(--space-3); max-width: var(--measure); }
+
+@media (min-width: 48rem) {
+  :root { --size-part: 2.5rem; }
+
+  .part { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); align-items: center; }
+  .shot, .story { grid-row: 1; }
+  .part-tidlig .shot { grid-column: 1 / 6; }
+  .part-tidlig .story { grid-column: 6 / 11; }
+  .part-formiddag .story { grid-column: 2 / 7; }
+  .part-formiddag .shot { grid-column: 7 / 13; }
+  .part-ettermiddag .shot { grid-column: 3 / 8; }
+  .part-ettermiddag .story { grid-column: 8 / 13; }
+}
+
+@media (min-width: 75rem) {
+  .part { column-gap: var(--space-7); }
+  .part-tidlig .shot { grid-column: 1 / 5; }
+  .part-tidlig .story { grid-column: 5 / 9; }
+  .part-formiddag .story { grid-column: 3 / 6; }
+  .part-formiddag .shot { grid-column: 6 / 12; }
+  .part-ettermiddag .shot { grid-column: 5 / 10; }
+  .part-ettermiddag .story { grid-column: 10 / 13; }
+}
+
+.drop { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+.drop p { font-size: var(--size-part); line-height: 1.2; }
+.drop .button { margin-top: var(--space-4); }
 
 .page {
   display: flex;
@@ -267,6 +316,47 @@ main { flex: 1; }
   color: var(--muted);
 }
 
+/* Phone bar with the two main actions. */
+.dock { display: none; }
+
+@media (max-width: 47.99rem) {
+  html { scroll-padding-bottom: calc(var(--target-dock) + 2 * var(--space-3) + env(safe-area-inset-bottom)); }
+
+  body {
+    padding: 0 env(safe-area-inset-right) calc(var(--target-dock) + 2 * var(--space-3) + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+  }
+
+  .dock {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom));
+    background: var(--surface-blue);
+  }
+  .dock.is-away { visibility: hidden; }
+
+  .dock a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--target-dock);
+    padding-inline: var(--space-2);
+    border: var(--rim-width) solid transparent;
+    border-radius: var(--target-dock);
+    background: var(--surface);
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+  }
+  .dock .dock-menu { background: var(--accent); color: var(--surface); }
+  .dock .dock-menu:not([aria-current]):hover { background: var(--accent-deep); }
+  .dock a[aria-current="page"] { border-color: var(--accent); background: var(--surface); color: var(--text); }
+  .dock a:active { background: var(--accent-deep); color: var(--surface); }
+}
+
 /* The photo rim is drawn once around. Without @property support it is simply there. */
 @property --sweep {
   syntax: "<angle>";
@@ -275,7 +365,7 @@ main { flex: 1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .frame::after {
+  .hero .frame::after {
     -webkit-mask-image: conic-gradient(var(--text) var(--sweep), transparent 0);
     mask-image: conic-gradient(var(--text) var(--sweep), transparent 0);
     animation: draw-rim 900ms ease-in-out both;
