@@ -1,0 +1,7 @@
+{
+  "name": "konsept-kafe",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}

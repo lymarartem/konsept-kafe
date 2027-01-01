@@ -1,0 +1,288 @@
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("../fonts/familjen-grotesk.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-blue: #e4ebfa;
+  --text: #14214f;
+  --muted: #4b5678;
+  --accent: #1e3fbf;
+  --accent-deep: #152c8a;
+  --cinnamon: #a3481a;
+
+  --font-heading: "Familjen Grotesk", system-ui, sans-serif;
+  --font-body: "Familjen Grotesk", system-ui, sans-serif;
+  --size-body: 1.0625rem;
+  --size-small: 0.875rem;
+  --size-brand: 1.75rem;
+  --size-title: clamp(2.75rem, 9.4vw, 4.5rem);
+  --measure: 34rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-8: 3rem;
+  --space-9: 6rem;
+  --gutter: var(--space-4);
+  --column: 76rem;
+  --target: 2.75rem;
+
+  --rim-field: 8px;
+  --rim-width: 5px;
+  --rim-radius: 20px;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --gutter: var(--space-7);
+    --rim-radius: 28px;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 var(--size-body) / 1.5 var(--font-body);
+}
+
+h1, p { margin: 0; }
+img { display: block; max-width: 100%; }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:hover { color: var(--accent-deep); }
+:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 3px; }
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: var(--space-2);
+  z-index: 2;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
+
+.header, main, .footer {
+  width: 100%;
+  max-width: calc(var(--column) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Header: brand and language on the first row, menu on the second; one row from tablet up. */
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "brand lang" "nav nav";
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-3) var(--space-4);
+}
+
+.brand {
+  grid-area: brand;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  font: 700 var(--size-brand) / 1 var(--font-heading);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: var(--text);
+}
+.brand:hover { color: var(--text); }
+
+/* The whole "å" is accent; a plain "a" laid over it leaves only the ring blue. */
+.ring {
+  position: relative;
+  display: inline-block;
+  color: var(--accent);
+}
+.ring::after {
+  content: "a";
+  content: "a" / "";
+  position: absolute;
+  inset: 0;
+  color: var(--text);
+}
+
+.nav {
+  grid-area: nav;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.nav a, .lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--target);
+  min-height: var(--target);
+  padding-inline: var(--space-4);
+}
+
+.nav a {
+  border: var(--rim-width) solid transparent;
+  border-radius: var(--rim-radius);
+  color: var(--text);
+  text-decoration: none;
+}
+.nav a:hover { color: var(--accent); }
+.nav a[aria-current="page"] {
+  border-color: var(--accent);
+  background: var(--surface);
+  font-weight: 700;
+}
+
+.lang { grid-area: lang; padding-inline: var(--space-1); }
+
+@media (min-width: 48rem) {
+  .header {
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas: "brand nav lang";
+    gap: var(--space-6);
+  }
+}
+
+main { flex: 1; }
+
+.title {
+  font: 700 var(--size-title) / 0.95 var(--font-heading);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Rim: white field inside, blue edge outside. Used by the photo and the sign. */
+.frame, .sign {
+  background: var(--surface);
+  border-radius: var(--rim-radius);
+}
+
+.frame {
+  position: relative;
+  padding: calc(var(--rim-field) + var(--rim-width));
+}
+
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--rim-width) solid var(--accent);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 57% 50%;
+  border-radius: calc(var(--rim-radius) - var(--rim-width) - var(--rim-field));
+}
+
+/* On narrow screens the cup nearly reaches the bottom edge, so the sign only just overlaps it. */
+.sign {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  width: 94%;
+  margin-top: calc(-1 * var(--space-5));
+  padding: var(--space-5) var(--space-4);
+  border: var(--rim-width) solid var(--accent);
+}
+
+.lead { max-width: var(--measure); text-wrap: balance; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--target);
+  background: var(--accent);
+  color: var(--surface);
+  font-weight: 700;
+  text-decoration: none;
+}
+.button:hover { background: var(--accent-deep); color: var(--surface); }
+
+@media (min-width: 48rem) {
+  .frame img { aspect-ratio: 5 / 4; object-position: 60% 50%; }
+  .sign { width: 60%; margin-top: calc(-1 * var(--space-7)); padding: var(--space-6); }
+}
+
+/*
+ * Wide screens: the sign stands at the lower left. It takes 38% of the column, enough for
+ * "Kaffe med" on one line, and steps 1.5rem out to the left so it covers less of the cup.
+ */
+@media (min-width: 64rem) {
+  :root { --size-title: clamp(4.5rem, 9.375vw - 1.5rem, 6rem); }
+
+  .hero { position: relative; padding-bottom: var(--space-9); }
+
+  .frame { height: clamp(33rem, min(70vh, 62vw), 50rem); }
+  .frame img { height: 100%; aspect-ratio: auto; object-position: 50% 87%; }
+
+  .sign {
+    position: absolute;
+    left: calc(-1 * var(--space-6));
+    bottom: 0;
+    width: 38%;
+    margin: 0;
+    padding: var(--space-5) var(--space-4);
+  }
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-block: var(--space-8) var(--space-9);
+}
+.page p { max-width: var(--measure); color: var(--muted); }
+
+.footer {
+  padding-block: var(--space-8) var(--space-6);
+  font-size: var(--size-small);
+  color: var(--muted);
+}
+
+/* The photo rim is drawn once around. Without @property support it is simply there. */
+@property --sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 360deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frame::after {
+    -webkit-mask-image: conic-gradient(var(--text) var(--sweep), transparent 0);
+    mask-image: conic-gradient(var(--text) var(--sweep), transparent 0);
+    animation: draw-rim 900ms ease-in-out both;
+  }
+}
+
+@keyframes draw-rim {
+  from { --sweep: 0deg; }
+  to { --sweep: 360deg; }
+}
