@@ -160,6 +160,7 @@ a:hover { color: var(--accent-deep); }
 }
 
 .lang { grid-area: lang; padding-inline: var(--space-1); }
+.nav a:active, .lang:active { background: var(--surface-blue); color: var(--accent-deep); }
 
 @media (min-width: 48rem) {
   .header {
@@ -234,6 +235,7 @@ main { flex: 1; }
   text-decoration: none;
 }
 .button:hover { background: var(--accent-deep); color: var(--surface); }
+.button:active { transform: translateY(2px); }
 
 @media (min-width: 48rem) {
   .hero .frame img { aspect-ratio: 5 / 4; object-position: 60% 50%; }
@@ -367,6 +369,32 @@ h3 { font: 700 var(--size-part) / 1.1 var(--font-heading); letter-spacing: -0.02
   .board .pic-kake { top: 50%; right: 0; }
   .pic-bolle img { object-position: 60% 50%; }
   .pic-kake img { object-position: 70% 50%; }
+}
+
+/* Visit: the map is the main thing here. One column, then title and facts beside the map. */
+.visit { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); padding-block: var(--space-4) var(--space-9); }
+.facts { display: grid; align-content: start; gap: var(--space-6); margin: 0; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: var(--space-1) 0 0; font: 700 var(--size-part) / 1.2 var(--font-heading); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.tips { padding-top: var(--space-8); }
+.tips h2 { margin-bottom: var(--space-6); font-size: var(--size-head); }
+.tips ul { display: grid; gap: var(--space-4); max-width: var(--measure); margin: 0; padding: 0; list-style: none; }
+
+@media (min-width: 48rem) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 64rem) {
+  .visit {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: "title map" "facts map" "tips tips";
+    column-gap: var(--space-8);
+  }
+  .visit .title { grid-area: title; font-size: clamp(3.5rem, 5.5vw, 4.5rem); }
+  .facts { grid-area: facts; grid-template-columns: minmax(0, 1fr); }
+  .map { grid-area: map; align-self: start; }
+  .tips { grid-area: tips; }
 }
 
 .page {
