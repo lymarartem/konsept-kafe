@@ -371,8 +371,9 @@ h3 { font: 700 var(--size-part) / 1.1 var(--font-heading); letter-spacing: -0.02
   .pic-kake img { object-position: 70% 50%; }
 }
 
-/* Visit: the map is the main thing here. One column, then title and facts beside the map. */
+/* Visit: one column; on wide screens the photo has the facts beside it and the map has the tips. */
 .visit { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); padding-block: var(--space-4) var(--space-9); }
+.corner img { width: 100%; height: auto; aspect-ratio: 3 / 2; }
 .facts { display: grid; align-content: start; gap: var(--space-6); margin: 0; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: var(--space-1) 0 0; font: 700 var(--size-part) / 1.2 var(--font-heading); letter-spacing: -0.02em; overflow-wrap: anywhere; }
@@ -386,15 +387,18 @@ h3 { font: 700 var(--size-part) / 1.1 var(--font-heading); letter-spacing: -0.02
 
 @media (min-width: 64rem) {
   .visit {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: auto 1fr auto;
-    grid-template-areas: "title map" "facts map" "tips tips";
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: "title title title" "photo photo facts" "map map tips";
+    align-content: start;
     column-gap: var(--space-8);
   }
-  .visit .title { grid-area: title; font-size: clamp(3.5rem, 5.5vw, 4.5rem); }
-  .facts { grid-area: facts; grid-template-columns: minmax(0, 1fr); }
+  .visit .title { grid-area: title; }
+  .corner { grid-area: photo; }
+  .facts { grid-area: facts; grid-template-columns: minmax(0, 1fr); align-content: space-between; }
+  /* A third of the row is too narrow for the larger size: a long value would break mid-word. */
+  .facts dd { font-size: var(--size-item); }
   .map { grid-area: map; align-self: start; }
-  .tips { grid-area: tips; }
+  .tips { grid-area: tips; padding-top: 0; }
 }
 
 .page {
