@@ -371,7 +371,8 @@ h3 { font: 700 var(--size-part) / 1.1 var(--font-heading); letter-spacing: -0.02
   .pic-kake img { object-position: 70% 50%; }
 }
 
-/* Visit: the map is the main thing here. One column, then title and facts beside the map. */
+/* Visit: the room first, then the facts and the map. From 64rem the facts stand beside the photo. */
+.hall { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 60%; border-radius: var(--rim-radius); }
 .visit { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); padding-block: var(--space-4) var(--space-9); }
 .facts { display: grid; align-content: start; gap: var(--space-6); margin: 0; }
 .facts dt { color: var(--muted); }
@@ -386,15 +387,21 @@ h3 { font: 700 var(--size-part) / 1.1 var(--font-heading); letter-spacing: -0.02
 
 @media (min-width: 64rem) {
   .visit {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: auto 1fr auto;
-    grid-template-areas: "title map" "facts map" "tips tips";
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas: "title title" "photo facts" "map ." "tips tips";
     column-gap: var(--space-8);
   }
   .visit .title { grid-area: title; font-size: clamp(3.5rem, 5.5vw, 4.5rem); }
+  .hall { grid-area: photo; align-self: start; }
   .facts { grid-area: facts; grid-template-columns: minmax(0, 1fr); }
-  .map { grid-area: map; align-self: start; }
+  /* The third of the row is too narrow here for the large size: long words would break. */
+  .facts dd { font-size: var(--size-item); }
+  .map { grid-area: map; }
   .tips { grid-area: tips; }
+}
+
+@media (min-width: 75rem) {
+  .facts dd { font-size: var(--size-part); }
 }
 
 .page {

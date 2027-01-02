@@ -30,6 +30,16 @@ test('visit pages show the map with alt, width and height', () => {
   }
 });
 
+test('visit pages show a photo of the room with alt, size and srcset', () => {
+  for (const file of files) {
+    const img = (read(file).match(/<img\s[^>]*>/g) || []).find((tag) => /\ssrc="[^"]*img\/photos\//.test(tag));
+    assert.ok(img, `${file}: no photo`);
+    for (const name of ['alt', 'width', 'height', 'srcset']) {
+      assert.match(img, new RegExp(`\\s${name}="[^"]+"`), `${file}: ${name}`);
+    }
+  }
+});
+
 test('the map is a small self-contained drawing without text', () => {
   const svg = read('img/kart.svg');
   assert.ok(Buffer.byteLength(svg) <= 40 * 1024);
