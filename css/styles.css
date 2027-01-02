@@ -373,6 +373,7 @@ h3 { font: 700 var(--size-part) / 1.1 var(--font-heading); letter-spacing: -0.02
 
 /* Visit: one column; on wide screens the photo has the facts beside it and the map has the tips. */
 .visit { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); padding-block: var(--space-4) var(--space-9); }
+.intro__text { max-width: var(--measure); margin: var(--space-4) 0 0; font-size: 1.25rem; }
 .corner img { width: 100%; height: auto; aspect-ratio: 3 / 2; }
 .facts { display: grid; align-content: start; gap: var(--space-6); margin: 0; }
 .facts dt { color: var(--muted); }
@@ -392,7 +393,7 @@ h3 { font: 700 var(--size-part) / 1.1 var(--font-heading); letter-spacing: -0.02
     align-content: start;
     column-gap: var(--space-8);
   }
-  .visit .title { grid-area: title; }
+  .intro { grid-area: title; }
   .corner { grid-area: photo; }
   .facts { grid-area: facts; grid-template-columns: minmax(0, 1fr); align-content: space-between; }
   /* A third of the row is too narrow for the larger size: a long value would break mid-word. */
