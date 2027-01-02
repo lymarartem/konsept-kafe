@@ -312,8 +312,9 @@ h3 { font: 700 var(--size-part) / 1.1 var(--font-heading); letter-spacing: -0.02
 .drop .button { margin-top: var(--space-4); }
 
 /*
- * Menu: one enamel board. On narrow screens a photo sits between the sections and runs
- * over one side of the rim; on wide screens two photos slide under the edges of the board.
+ * Menu: one enamel board. On narrow screens the photos stay inside it, as wide as the text:
+ * running over the rim looked like a broken layout. On wide screens two photos slide under
+ * the edges of the board.
  */
 .menu { padding-block: var(--space-4) var(--space-9); }
 
@@ -336,23 +337,14 @@ h3 { font: 700 var(--size-part) / 1.1 var(--font-heading); letter-spacing: -0.02
 
 .pic img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--rim-radius); }
 
-/* --out reaches from the board text to the edge of the screen (phone) or past the board (tablet). */
-.board .pic { --out: calc(var(--gutter) + var(--space-4) + var(--rim-width)); }
-.board .pic-bolle { margin: 0 var(--space-6) 0 calc(-1 * var(--out)); }
-.board .pic-kake { margin: 0 calc(-1 * var(--out)) 0 var(--space-6); }
+.board .pic { margin: 0; }
 .pic-bolle img { object-position: 43% 50%; }
 .pic-kake img { object-position: 75% 50%; }
 .pic-brod { margin-top: var(--space-8); }
 .pic-brod img { aspect-ratio: 4 / 3; object-position: 35% 50%; }
 
-@media (max-width: 47.99rem) {
-  .board .pic-bolle img { border-radius: 0 var(--rim-radius) var(--rim-radius) 0; }
-  .board .pic-kake img { border-radius: var(--rim-radius) 0 0 var(--rim-radius); }
-}
-
 @media (min-width: 48rem) {
   .board { padding-inline: var(--space-7); }
-  .board .pic { --out: calc(var(--space-7) + var(--space-8)); }
   .pic-brod img { aspect-ratio: 2 / 1; object-position: 50% 35%; }
 }
 
@@ -363,7 +355,6 @@ h3 { font: 700 var(--size-part) / 1.1 var(--font-heading); letter-spacing: -0.02
     position: absolute;
     z-index: -1;
     width: calc(50% - var(--board) / 2 + var(--space-8));
-    margin: 0;
   }
   .board .pic-bolle { top: var(--space-9); left: 0; }
   .board .pic-kake { top: 50%; right: 0; }
@@ -374,7 +365,7 @@ h3 { font: 700 var(--size-part) / 1.1 var(--font-heading); letter-spacing: -0.02
 /* Visit: one column; on wide screens the photo has the facts beside it and the map has the tips. */
 .visit { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); padding-block: var(--space-4) var(--space-9); }
 .intro__text { max-width: var(--measure); margin: var(--space-4) 0 0; font-size: 1.25rem; }
-.corner img { width: 100%; height: auto; aspect-ratio: 3 / 2; }
+.corner img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 70%; }
 .facts { display: grid; align-content: start; gap: var(--space-6); margin: 0; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: var(--space-1) 0 0; font: 700 var(--size-part) / 1.2 var(--font-heading); letter-spacing: -0.02em; overflow-wrap: anywhere; }
@@ -383,6 +374,7 @@ h3 { font: 700 var(--size-part) / 1.1 var(--font-heading); letter-spacing: -0.02
 .tips ul { display: grid; gap: var(--space-4); max-width: var(--measure); margin: 0; padding: 0; list-style: none; }
 
 @media (min-width: 48rem) {
+  .corner img { aspect-ratio: 3 / 2; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
