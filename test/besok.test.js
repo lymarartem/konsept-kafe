@@ -21,7 +21,9 @@ test('visit pages have no phone or mail links', () => {
 
 test('visit pages show the map with alt, width and height', () => {
   for (const [file, word] of [[files[0], /stilisert/i], [files[1], /stylised/i]]) {
-    const img = read(file).match(/<img\s[^>]*>/)[0];
+    // Карта, а не первая картинка: выше неё может стоять фото.
+    const img = (read(file).match(/<img\s[^>]*>/g) || []).find((tag) => /\ssrc="[^"]*kart\.svg"/.test(tag));
+    assert.ok(img, `${file}: no map`);
     const src = img.match(/\ssrc="([^"]+)"/)[1];
     assert.strictEqual(path.join(path.dirname(file), src), path.join('img', 'kart.svg'), file);
     assert.match(img.match(/\salt="([^"]+)"/)[1], word, file);
